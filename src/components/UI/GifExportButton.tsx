@@ -89,6 +89,26 @@ export function GifExportButton({ containerRef }: GifExportButtonProps) {
           opacity: 0.55;
           cursor: not-allowed;
         }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+          .gif-export-wrap {
+            bottom: 16px;
+            right: 16px;
+          }
+
+          .gif-export-btn {
+            font-size: 9px;
+            padding: 9px 12px;
+            min-width: 120px;
+            min-height: 36px;
+          }
+
+          .gif-error {
+            font-size: 9px;
+            max-width: 160px;
+          }
+        }
       `}</style>
     </>
   );
