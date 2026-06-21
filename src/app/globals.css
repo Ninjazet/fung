@@ -71,6 +71,16 @@ canvas {
   -webkit-user-select: none;
 }
 
+/* Touch optimizations */
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type='file'] {
+  touch-action: manipulation;
+}
+
 /* ─── Keyframe library ─── */
 
 @keyframes fade-in {

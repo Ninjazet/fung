@@ -61,9 +61,17 @@ export function UploadZone() {
               </div>
 
               <p className="upload-label">
-                {isDragActive ? 'release to bring it alive' : 'drop a sketch here'}
+                {isDragActive ? 'release to bring it alive' : (
+                  <>
+                    <span className="label-drop">drop a sketch here</span>
+                    <span className="label-tap">tap to upload a sketch</span>
+                  </>
+                )}
               </p>
-              <p className="upload-sub">PNG · JPG · painted or drawn</p>
+              <p className="upload-sub">
+                <span className="sub-drag">PNG · JPG · painted or drawn</span>
+                <span className="sub-tap">PNG · JPG · tap to choose a photo</span>
+              </p>
 
               <div className="upload-corner tl" />
               <div className="upload-corner tr" />
@@ -204,6 +212,53 @@ export function UploadZone() {
 
         @keyframes spin {
           to { transform: rotate(360deg); }
+        }
+
+        /* Touch vs mouse text */
+        .label-tap, .sub-tap { display: none; }
+
+        @media (pointer: coarse) {
+          .label-drop, .sub-drag { display: none; }
+          .label-tap, .sub-tap   { display: inline; }
+        }
+
+        /* Mobile layout */
+        @media (max-width: 480px) {
+          .upload-zone {
+            aspect-ratio: auto;
+            width: min(380px, 90vw);
+            padding: 0;
+          }
+
+          .upload-content {
+            padding: 28px 24px;
+            gap: 12px;
+          }
+
+          .upload-icon {
+            width: 44px;
+            height: 44px;
+          }
+
+          .upload-label {
+            font-size: 12px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .upload-content {
+            padding: 22px 16px;
+            gap: 10px;
+          }
+
+          .upload-icon {
+            width: 36px;
+            height: 36px;
+          }
+
+          .upload-label {
+            font-size: 11px;
+          }
         }
       `}</style>
     </div>

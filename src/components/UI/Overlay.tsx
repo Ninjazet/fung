@@ -32,7 +32,8 @@ export function Overlay({ onReset }: OverlayProps) {
       {/* Bottom: hint */}
       {hasLoaded && (
         <div className="hint-block">
-          <span className="hint-text">move cursor to disturb</span>
+          <span className="hint-text hint-mouse">move cursor to disturb</span>
+          <span className="hint-text hint-touch">touch screen to disturb</span>
         </div>
       )}
 
@@ -146,6 +147,13 @@ export function Overlay({ onReset }: OverlayProps) {
           color: rgba(80, 120, 80, 0.3);
         }
 
+        /* Touch vs mouse hint */
+        .hint-touch { display: none; }
+        @media (pointer: coarse) {
+          .hint-mouse { display: none; }
+          .hint-touch { display: block; }
+        }
+
         /* Processing overlay */
         .processing-overlay {
           position: fixed;
@@ -175,6 +183,35 @@ export function Overlay({ onReset }: OverlayProps) {
         @keyframes blink-line {
           0%, 100% { opacity: 0.3; }
           50% { opacity: 0.9; }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+          .title-block {
+            top: 16px;
+            left: 16px;
+          }
+
+          .controls-block {
+            top: 16px;
+            right: 16px;
+            gap: 8px;
+          }
+
+          .reset-btn {
+            font-size: 9px;
+            padding: 8px 10px;
+            min-height: 36px;
+          }
+
+          .hint-block {
+            bottom: 16px;
+          }
+
+          .proc-line {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+          }
         }
       `}</style>
     </>
