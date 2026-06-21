@@ -34,8 +34,8 @@ export function useMouseTracker(containerRef?: React.RefObject<HTMLElement>) {
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
       const target = containerRef?.current ?? document.documentElement;
-      const rect = target.getBoundingClientRect
-        ? (target as HTMLElement).getBoundingClientRect()
+      const rect = target instanceof HTMLElement
+        ? target.getBoundingClientRect()
         : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
 
       const x = e.clientX - rect.left;
